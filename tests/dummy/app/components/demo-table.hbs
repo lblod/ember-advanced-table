@@ -1,0 +1,16 @@
+<div class="demo-table">
+  <AdvancedTable
+    @model={{@model}}
+    @columns={{@columns}}
+    @sort={{@sort}}
+    @onSortChange={{@onSortChange}}
+  >
+    <:cell as |process column|>
+      {{#if column.isFixed}}
+        <strong>{{get process column.key}}</strong>
+      {{else}}
+        {{get process column.key}}
+      {{/if}}
+    </:cell>
+  </AdvancedTable>
+</div>

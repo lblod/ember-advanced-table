@@ -1,0 +1,12 @@
+@use "@appuniversum/ember-appuniversum/styles";
+
+.demo-page {
+  max-width: 120rem;
+  margin: 0 auto;
+  padding: 2.4rem;
+}
+
+/* Force a horizontal scrollbar so the sticky first column is actually visible. */
+.demo-table .au-c-data-table__table {
+  min-width: 140rem;
+}
