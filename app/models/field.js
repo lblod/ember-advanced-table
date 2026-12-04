@@ -1,1 +1,1 @@
-export { default } from 'ember-advanced-table/models/field';
+export { default } from '@lblod/ember-advanced-table/models/field';

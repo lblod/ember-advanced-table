@@ -1,1 +1,1 @@
-export { default } from 'ember-advanced-table/components/advanced-table';
+export { default } from '@lblod/ember-advanced-table/components/advanced-table';

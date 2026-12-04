@@ -7,9 +7,9 @@ import { service } from '@ember/service';
 import {
   isAttachedField,
   mainFieldKeyOf,
-} from 'ember-advanced-table/services/field';
+} from '@lblod/ember-advanced-table/services/field';
 
-import HelpTooltipComponent from 'ember-advanced-table/components/help-tooltip';
+import HelpTooltipComponent from '@lblod/ember-advanced-table/components/help-tooltip';
 
 export default class ConfigurableColumnsManageColumns extends Component {
   // Internal component: invoked through the class so it stays unresolvable by name.
@@ -17,6 +17,10 @@ export default class ConfigurableColumnsManageColumns extends Component {
 
   @service('field') fieldService;
   @service('column-configuration') columnConfigurationService;
+
+  get canEditFixedColumn() {
+    return this.args.canEditFixedColumn ?? true;
+  }
 
   @cached
   get fields() {

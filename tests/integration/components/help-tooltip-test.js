@@ -2,7 +2,7 @@ import { module, test } from 'qunit';
 import { setupRenderingTest } from 'dummy/tests/helpers';
 import { render } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
-import HelpTooltip from 'ember-advanced-table/components/help-tooltip';
+import HelpTooltip from '@lblod/ember-advanced-table/components/help-tooltip';
 
 module('Integration | Component | help-tooltip', function (hooks) {
   setupRenderingTest(hooks);

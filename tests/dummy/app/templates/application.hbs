@@ -41,11 +41,21 @@
       decides which columns are shown, in which order, and which one is fixed.
       The dummy app has no backend, so both the resources and their saves are
       mocked in memory.</p>
+    <div
+      class="au-u-flex au-u-flex--center au-u-flex--vertical-center au-u-margin-bottom"
+    >
+      <AuToggleSwitch
+        @checked={{this.canEditFixedColumn}}
+        @identifier="demo-can-edit-fixed-column"
+        @onChange={{this.updateCanEditFixedColumn}}
+      >Allow editing the fixed column</AuToggleSwitch>
+    </div>
     <div class="demo-modal au-u-margin-bottom">
       <AuModalContainer />
       <ConfigurableColumns::Modal
         @isModalOpen={{true}}
         @context={{this.fieldContext}}
+        @canEditFixedColumn={{this.canEditFixedColumn}}
       />
     </div>
     <DemoTable

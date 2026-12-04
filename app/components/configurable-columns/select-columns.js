@@ -1,1 +1,1 @@
-export { default } from 'ember-advanced-table/components/configurable-columns/select-columns';
+export { default } from '@lblod/ember-advanced-table/components/configurable-columns/select-columns';

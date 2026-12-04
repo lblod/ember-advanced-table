@@ -1,13 +1,13 @@
 {
   "name": "@lblod/ember-advanced-table",
   "version": "0.0.0",
-  "description": "Addon that will provide a table component with advanced features basde on the Ember-Appunicersum data-table component. ",
+  "description": "Addon that provides a table component with advanced features based on the Appuniversum data-table component.",
   "keywords": [
     "ember-addon"
   ],
-  "repository": "",
+  "repository": "https://github.com/lblod/ember-advanced-table.git",
   "license": "MIT",
-  "author": "",
+  "author": "lblod",
   "directories": {
     "doc": "doc",
     "test": "tests"

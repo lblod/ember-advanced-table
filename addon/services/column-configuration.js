@@ -8,7 +8,7 @@ import {
   isAttachedField,
   isFixedField,
   mainFieldKeyOf,
-} from 'ember-advanced-table/services/field';
+} from '@lblod/ember-advanced-table/services/field';
 
 export default class ColumnConfigurationService extends Service {
   @tracked configuration = [];
@@ -57,7 +57,7 @@ export default class ColumnConfigurationService extends Service {
       [...this.fields].sort(byDefaultOrder).map((field, index) => {
         return {
           key: field.key,
-          isFixed: false,
+          isFixed: isFixedField(field),
           isSelected: Boolean(field.isDefault),
           position: index,
         };

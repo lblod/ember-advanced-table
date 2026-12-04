@@ -5,7 +5,7 @@ import {
   isAttachedField,
   isFixedField,
   mainFieldKeyOf,
-} from 'ember-advanced-table/services/field';
+} from '@lblod/ember-advanced-table/services/field';
 
 const FIELDS = [
   {

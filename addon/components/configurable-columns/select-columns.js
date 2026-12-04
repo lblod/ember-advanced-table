@@ -4,9 +4,9 @@ import { action } from '@ember/object';
 import { tracked } from '@glimmer/tracking';
 import { service } from '@ember/service';
 
-import { byDefaultOrder } from 'ember-advanced-table/services/field';
+import { byDefaultOrder } from '@lblod/ember-advanced-table/services/field';
 
-import HelpTooltipComponent from 'ember-advanced-table/components/help-tooltip';
+import HelpTooltipComponent from '@lblod/ember-advanced-table/components/help-tooltip';
 
 export default class ConfigurableColumnsSelectColumns extends Component {
   HelpTooltip = HelpTooltipComponent;

@@ -10,6 +10,7 @@ export default class ApplicationController extends Controller {
   @service('column-configuration') columnConfigurationService;
 
   @tracked sort = '';
+  @tracked canEditFixedColumn = true;
 
   columns = COLUMNS;
 
@@ -36,5 +37,10 @@ export default class ApplicationController extends Controller {
   @action
   onSortChange(sort) {
     this.sort = sort;
+  }
+
+  @action
+  updateCanEditFixedColumn(checked) {
+    this.canEditFixedColumn = checked;
   }
 }

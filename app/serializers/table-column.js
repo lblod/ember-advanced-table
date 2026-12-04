@@ -1,1 +1,1 @@
-export { default } from 'ember-advanced-table/serializers/table-column';
+export { default } from '@lblod/ember-advanced-table/serializers/table-column';
