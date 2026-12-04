@@ -1,12 +1,23 @@
 import Controller from '@ember/controller';
+
 import { action } from '@ember/object';
+import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { COLUMNS, queryProcesses } from 'dummy/utils/demo-processes';
+import { DEMO_FIELD_CONTEXT } from 'dummy/utils/demo-fields';
 
 export default class ApplicationController extends Controller {
+  @service('column-configuration') columnConfigurationService;
+
   @tracked sort = '';
 
   columns = COLUMNS;
+
+  fieldContext = DEMO_FIELD_CONTEXT;
+
+  get resourceColumns() {
+    return this.columnConfigurationService.columns;
+  }
 
   get stickyColumns() {
     return COLUMNS.map((column, index) => {

@@ -30,6 +30,31 @@
       @onSortChange={{this.onSortChange}}
     />
   </div>
+  <div class="au-u-margin-top">
+    <h2 class="au-u-h2 au-u-margin-bottom">Table with columns from resources</h2>
+    <p class="au-u-margin-bottom">The two tables above get their columns from a
+      hardcoded array. Here the columns come from the
+      <code>field</code>
+      and
+      <code>table-column</code>
+      resources the addon ships models for, so the configuration modal below
+      decides which columns are shown, in which order, and which one is fixed.
+      The dummy app has no backend, so both the resources and their saves are
+      mocked in memory.</p>
+    <div class="demo-modal au-u-margin-bottom">
+      <AuModalContainer />
+      <ConfigurableColumns::Modal
+        @isModalOpen={{true}}
+        @context={{this.fieldContext}}
+      />
+    </div>
+    <DemoTable
+      @model={{this.model}}
+      @columns={{this.resourceColumns}}
+      @sort={{this.sort}}
+      @onSortChange={{this.onSortChange}}
+    />
+  </div>
 </div>
 
 {{outlet}}

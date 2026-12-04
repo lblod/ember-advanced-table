@@ -9,6 +9,7 @@
     <AuDataTable
       @content={{this.model}}
       @isLoading={{this.isLoading}}
+      @hidePagination={{this.isPaginationHidden}}
       @page={{this.page}}
       @size={{this.size}}
       as |t|
@@ -36,7 +37,6 @@
         {{else}}
           <c.body as |row|>
             {{#each this.columns key="key" as |column index|}}
-              {{! index 0 is falsy, so the leading cell takes the else branch }}
               {{#if index}}
                 <td>{{yield row column to="cell"}}</td>
               {{else}}

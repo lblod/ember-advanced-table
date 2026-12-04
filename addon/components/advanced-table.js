@@ -21,6 +21,10 @@ export default class AdvancedTableComponent extends Component {
     return this.args.hasMessage ?? false;
   }
 
+  get isPaginationHidden() {
+    return this.args.hidePagination ?? false;
+  }
+
   get page() {
     return this.args.page ?? 0;
   }

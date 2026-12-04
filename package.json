@@ -12,6 +12,12 @@
     "doc": "doc",
     "test": "tests"
   },
+  "files": [
+    "addon",
+    "addon-test-support",
+    "app",
+    "index.js"
+  ],
   "scripts": {
     "build": "ember build --environment=production",
     "lint": "concurrently \"npm:lint:*(!fix)\" --names \"lint:\"",
@@ -32,6 +38,7 @@
     "@glimmer/component": "^1.1.2",
     "ember-auto-import": "^2.7.4",
     "ember-cli-babel": "^8.2.0",
+    "ember-cli-babel-plugin-helpers": "^1.1.1",
     "ember-cli-htmlbars": "^6.3.0",
     "ember-cli-sass": "^10.0.1 || ^11.0.1",
     "sass": "^1.108.2"
@@ -52,6 +59,9 @@
     "ember-cli-inject-live-reload": "^2.1.0",
     "ember-cli-sri": "^2.1.1",
     "ember-cli-terser": "^4.0.2",
+    "ember-concurrency": "^3.1.1",
+    "ember-data": "~5.3.9",
+    "ember-drag-sort": "^5.0.0",
     "ember-load-initializers": "^2.1.2",
     "ember-page-title": "^8.2.3",
     "ember-qunit": "^8.1.0",
@@ -78,6 +88,9 @@
   },
   "peerDependencies": {
     "@appuniversum/ember-appuniversum": "^3.18.0 || ^4.6.1",
+    "ember-concurrency": "^3.1.1 || ^4.0.0",
+    "ember-data": ">= 4.12.0",
+    "ember-drag-sort": "^5.0.0",
     "ember-source": ">= 5.12.0"
   },
   "engines": {
