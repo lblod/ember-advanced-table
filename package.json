@@ -1,7 +1,7 @@
 {
-  "name": "ember-advanced-table",
+  "name": "@lblod/ember-advanced-table",
   "version": "0.0.0",
-  "description": "The default blueprint for ember-cli addons.",
+  "description": "Addon that will provide a table component with advanced features basde on the Ember-Appunicersum data-table component. ",
   "keywords": [
     "ember-addon"
   ],
@@ -104,5 +104,8 @@
   },
   "overrides": {
     "@ember/test-waiters": "^4.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
