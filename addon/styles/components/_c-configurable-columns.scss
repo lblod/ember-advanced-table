@@ -1,0 +1,112 @@
+$cc-mq-medium: 63.9375em;
+
+.cc-modal {
+  @media (min-width: $cc-mq-medium) {
+    .au-c-modal__header,
+    .au-c-modal__footer {
+      flex-shrink: 0;
+    }
+
+    .au-c-modal__body {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+  }
+}
+
+.cc-columns-grid.cc-columns-grid {
+  @media (min-width: $cc-mq-medium) {
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    min-height: 0;
+
+    > .au-o-grid__item {
+      display: flex;
+      min-height: 0;
+    }
+  }
+}
+
+.cc-columns-container {
+  border: 1px solid var(--au-gray-200);
+  border-radius: var(--au-radius);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
+}
+
+.cc-manage-columns {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+
+  @media (min-width: $cc-mq-medium) {
+    flex: 1 1 auto;
+  }
+}
+
+.cc-manage-columns-grid.cc-manage-columns-grid {
+  @media (min-width: $cc-mq-medium) {
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    min-height: 0;
+
+    > .au-o-grid__item {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+  }
+}
+
+/* stylelint-disable selector-class-pattern */
+.cc-scrollable-list {
+  @media (min-width: $cc-mq-medium) {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .dragSortItem {
+    position: relative;
+  }
+
+  .dragSortItem.-isDragged {
+    display: none;
+  }
+
+  .dragSortItem.-placeholderBefore {
+    padding-top: 1rem;
+  }
+
+  .dragSortItem.-placeholderAfter {
+    padding-bottom: 1rem;
+  }
+
+  .dragSortItem.-placeholderBefore::before,
+  .dragSortItem.-placeholderAfter::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 0.5rem;
+    border-radius: 10px;
+    background-color: var(--au-blue-300);
+  }
+
+  .dragSortItem.-placeholderBefore::before {
+    top: 0;
+  }
+
+  .dragSortItem.-placeholderAfter::before {
+    bottom: 0;
+  }
+}
+/* stylelint-enable selector-class-pattern */
+
+.cc-draggable-field-container {
+  border-radius: var(--au-radius);
+}

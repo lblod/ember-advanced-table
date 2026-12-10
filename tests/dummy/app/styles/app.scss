@@ -1,0 +1,30 @@
+@use "@appuniversum/ember-appuniversum/styles";
+
+.demo-page {
+  max-width: 120rem;
+  margin: 0 auto;
+  margin-bottom: 2rem;
+  padding: 2.4rem;
+}
+
+.demo-table .au-c-data-table__table {
+  min-width: 140rem;
+}
+
+.demo-modal .au-c-modal-backdrop {
+  display: none;
+}
+
+.demo-modal .au-c-modal {
+  position: static;
+  width: 100%;
+  max-width: none;
+  height: 64rem;
+  max-height: none;
+  transform: translate(0, 0);
+  border: 1px solid var(--au-gray-300);
+}
+
+.demo-modal .au-c-modal__close {
+  display: none;
+}

@@ -7,18 +7,28 @@ module.exports = async function () {
   return {
     scenarios: [
       {
-        name: 'ember-lts-4.12',
+        name: 'ember-lts-5.12',
         npm: {
           devDependencies: {
-            'ember-source': '~4.12.0',
+            'ember-source': '~5.12.0',
           },
         },
       },
       {
-        name: 'ember-lts-5.4',
+        // Both majors allowed by the appuniversum peerDependency. v3 is a v1
+        // addon, v4 a v2 addon, so they are worth covering separately.
+        name: 'appuniversum-3',
         npm: {
           devDependencies: {
-            'ember-source': '~5.4.0',
+            '@appuniversum/ember-appuniversum': '^3.18.0',
+          },
+        },
+      },
+      {
+        name: 'appuniversum-4',
+        npm: {
+          devDependencies: {
+            '@appuniversum/ember-appuniversum': '^4.6.1',
           },
         },
       },

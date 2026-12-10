@@ -1,0 +1,30 @@
+variables:
+  - &ember_image danlynn/ember-cli:5.12.0-node_20.18
+
+steps:
+  install:
+    image: *ember_image
+    commands:
+      - npm ci
+  lint-js:
+    image: *ember_image
+    depends_on: [install]
+    commands:
+      - npm run lint:js
+  lint-hbs:
+    image: *ember_image
+    depends_on: [install]
+    commands:
+      - npm run lint:hbs
+  lint-css:
+    image: *ember_image
+    depends_on: [install]
+    commands:
+      - npm run lint:css
+  test:
+    image: *ember_image
+    depends_on: [install]
+    commands:
+      - npm run test:ember
+when:
+  - event: pull_request

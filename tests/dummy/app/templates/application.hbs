@@ -1,5 +1,70 @@
-{{page-title "Dummy"}}
+{{page-title "ember-advanced-table"}}
 
-<h2 id="title">Welcome to Ember</h2>
+<div class="demo-page">
+  <AuHeading @level="2" class="au-u-margin-bottom">
+    ember-advanced-table
+  </AuHeading>
+  <p class="au-u-h4">
+    Give the possibility to configure an
+    <AuLinkExternal
+      href="https://github.com/appuniversum/ember-appuniversum/tree/master/"
+    >Appuniversum's AuDataTable</AuLinkExternal>. As the base component stays
+    AuDataTable, it is possible to use the same slots and arguments as when you
+    used the AU component directly.</p>
+
+  <div class="au-u-margin-top">
+    <h2 class="au-u-h2 au-u-margin-bottom">Table</h2>
+    <DemoTable
+      @model={{this.model}}
+      @columns={{this.columns}}
+      @sort={{this.sort}}
+      @onSortChange={{this.onSortChange}}
+    />
+  </div>
+  <div class="au-u-margin-top">
+    <h2 class="au-u-h2 au-u-margin-bottom">Table with fixed first column</h2>
+    <DemoTable
+      @model={{this.model}}
+      @columns={{this.stickyColumns}}
+      @sort={{this.sort}}
+      @onSortChange={{this.onSortChange}}
+    />
+  </div>
+  <div class="au-u-margin-top">
+    <h2 class="au-u-h2 au-u-margin-bottom">Table with columns from resources</h2>
+    <p class="au-u-margin-bottom">The two tables above get their columns from a
+      hardcoded array. Here the columns come from the
+      <code>field</code>
+      and
+      <code>table-column</code>
+      resources the addon ships models for, so the configuration modal below
+      decides which columns are shown, in which order, and which one is fixed.
+      The dummy app has no backend, so both the resources and their saves are
+      mocked in memory.</p>
+    <div
+      class="au-u-flex au-u-flex--center au-u-flex--vertical-center au-u-margin-bottom"
+    >
+      <AuToggleSwitch
+        @checked={{this.canEditFixedColumn}}
+        @identifier="demo-can-edit-fixed-column"
+        @onChange={{this.updateCanEditFixedColumn}}
+      >Allow editing the fixed column</AuToggleSwitch>
+    </div>
+    <div class="demo-modal au-u-margin-bottom">
+      <AuModalContainer />
+      <ConfigurableColumns::Modal
+        @isModalOpen={{true}}
+        @context={{this.fieldContext}}
+        @canEditFixedColumn={{this.canEditFixedColumn}}
+      />
+    </div>
+    <DemoTable
+      @model={{this.model}}
+      @columns={{this.resourceColumns}}
+      @sort={{this.sort}}
+      @onSortChange={{this.onSortChange}}
+    />
+  </div>
+</div>
 
 {{outlet}}
