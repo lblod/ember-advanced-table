@@ -22,7 +22,6 @@ class FakeTableColumn {
   resetToDefaults() {
     this.order = null;
     this.isVisible = null;
-    this.isFixed = null;
   }
 
   async save() {
@@ -367,21 +366,18 @@ module('Unit | Service | column-configuration', function (hooks) {
       assert.true(draftSelection(this.service).includes('title'));
     });
 
-    test('restoring the defaults unpins the column again', async function (assert) {
+    test('restoring the defaults keeps a previously saved pin', async function (assert) {
       this.service.pinColumn('organization');
       await this.service.saveConfiguration();
 
       this.service.resetConfiguration();
 
-      assert.false(this.service.isColumnFixed('organization'));
+      assert.true(this.service.isColumnFixed('organization'));
       assert.true(this.service.isDefaultConfiguration);
 
       await this.service.saveConfiguration();
 
-      assert.strictEqual(
-        this.service.tableColumnFor('organization').isFixed,
-        null,
-      );
+      assert.true(this.service.tableColumnFor('organization').isFixed);
     });
 
     test('only reaches the table and the database once it is saved', async function (assert) {
