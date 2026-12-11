@@ -3,7 +3,7 @@
 const { addPlugin, hasPlugin } = require('ember-cli-babel-plugin-helpers');
 
 const AsyncArrowTaskPlugin =
-  require.resolve('ember-concurrency/lib/babel-plugin-transform-ember-concurrency-async-tasks');
+  require.resolve('ember-concurrency/async-arrow-task-transform');
 
 module.exports = {
   name: require('./package').name,
