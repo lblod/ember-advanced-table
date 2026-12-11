@@ -1,6 +1,6 @@
 {
   "name": "@lblod/ember-advanced-table",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "description": "Addon that provides a table component with advanced features based on the Appuniversum data-table component.",
   "keywords": [
     "ember-addon"
