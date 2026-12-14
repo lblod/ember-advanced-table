@@ -187,45 +187,34 @@ Saving writes the changed `table-column` records only. Resetting to the defaults
 
 ### Static configuration (no backend)
 
-`loadFields` is the only place the `field` service touches the store, so you can override it to populate `availableFields` from a plain array instead, shaped like what the default implementation produces:
+The addon ships a `static-field` service for exactly this: subclass it and provide a plain array of fields, shaped like what the default implementation produces.
+
+> **Note:** unlike `field`, which persists through the backend `table-column` resources, `static-field` saves the user's column configuration to `localStorage`. See below for what that means.
 
 ```js
 // app/services/field.js
-import FieldService from "@lblod/ember-advanced-table/services/field";
+import StaticFieldService from "@lblod/ember-advanced-table/services/static-field";
 
-const STATIC_FIELDS = [
-  {
-    key: "title",
-    context: FIELD_CONTEXT,
-    label: "Titel",
-    category: "Algemeen",
-    order: 0,
-    isDefault: true,
-    isSortable: true,
-    isFixed: true,
-  },
-  // ...
-];
+export default class OrgaanTableFieldService extends StaticFieldService {
+  static CONTEXT = FIELD_CONTEXT;
 
-export default class StaticFieldService extends FieldService {
-  async loadFields(context) {
-    this.availableFields = STATIC_FIELDS.filter(
-      (field) => field.context === context,
-    ).map((field) => toStaticField(field, context));
-    this.loadedContext = context;
-
-    return this.availableFields;
-  }
+  staticFields = [
+    {
+      key: "title",
+      context: FIELD_CONTEXT,
+      label: "Titel",
+      category: "Algemeen",
+      order: 0,
+      isDefault: true,
+      isSortable: true,
+      isFixed: true,
+    },
+    // ...
+  ];
 }
 ```
 
-`column-configuration`'s `saveConfiguration()` still expects each field's `tableColumn` to expose `save()`, `hasDirtyAttributes` and `resetToDefaults()`, and the default `FieldService#toField` exposes `order`/`isVisible`/`isFixed` as getters that read live off `tableColumn` — not as plain values — so reloading reflects whatever was last saved. The addon ships `toStaticField` to build that same shape over `LocalStorageTableColumn`, so you don't have to write it (and its getters) yourself:
-
-```js
-import { toStaticField } from "@lblod/ember-advanced-table/utils/local-storage-table-column";
-
-toStaticField(field, context);
-```
+`column-configuration`'s `saveConfiguration()` still expects each field's `tableColumn` to expose `save()`, `hasDirtyAttributes` and `resetToDefaults()`, and the default `FieldService#toField` exposes `order`/`isVisible`/`isFixed` as getters that read live off `tableColumn` — not as plain values — so reloading reflects whatever was last saved. `StaticFieldService#loadFields` already builds that same shape over `LocalStorageTableColumn` via the internal `toStaticField` helper, so you don't have to write it (and its getters) yourself.
 
 It reads and writes one `localStorage` entry per `context`, keyed by field `key`. Because the addon has no notion of accounts, this is scoped to the browser, not the logged-in user: everyone who logs in on that browser shares the same saved layout for a context. If different accounts sharing a browser need their own layout, persist through the backend `table-column` resources instead.
 
