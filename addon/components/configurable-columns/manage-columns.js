@@ -24,10 +24,7 @@ export default class ConfigurableColumnsManageColumns extends Component {
   @cached
   get fields() {
     return new Map(
-      this.columnConfigurationService.fields.map((field) => [
-        field.key,
-        field,
-      ]),
+      this.columnConfigurationService.fields.map((field) => [field.key, field]),
     );
   }
 
