@@ -33,7 +33,6 @@ The addon ships its own styles in `vendor.css`, so no extra import is needed. It
 | `ember-data`                       | v4.12 or above     |
 | `@appuniversum/ember-appuniversum` | v3.18 or v4.6      |
 | `ember-concurrency`                | v5                 |
-| `ember-drag-sort`                  | v5                 |
 
 All of these are peer dependencies: the host app installs them.
 
