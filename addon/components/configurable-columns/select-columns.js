@@ -11,14 +11,12 @@ import HelpTooltipComponent from '@lblod/ember-advanced-table/components/help-to
 export default class ConfigurableColumnsSelectColumns extends Component {
   HelpTooltip = HelpTooltipComponent;
 
-  @service('field') fieldService;
   @service('column-configuration') columnConfigurationService;
 
   @tracked searchFieldValue = '';
 
   get availableFields() {
-    return this.fieldService
-      .availableFieldsFor(this.args.context)
+    return [...this.columnConfigurationService.fields]
       .sort(byDefaultOrder)
       .map((field) => {
         return {

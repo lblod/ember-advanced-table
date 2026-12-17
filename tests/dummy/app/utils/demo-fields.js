@@ -37,48 +37,18 @@ const FIELD_METADATA = {
   },
 };
 
-function fieldResource(column, index) {
+export const STATIC_FIELDS = COLUMNS.map((column, index) => {
   const metadata = FIELD_METADATA[column.key];
 
   return {
-    type: 'fields',
-    id: `demo-field-${index}`,
-    attributes: {
-      key: column.key,
-      context: DEMO_FIELD_CONTEXT,
-      label: column.label,
-      category: metadata.category,
-      order: index,
-      'resources-path': column.resourcesPath ?? null,
-    },
+    key: column.key,
+    context: DEMO_FIELD_CONTEXT,
+    label: column.label,
+    category: metadata.category,
+    defaultOrder: index,
+    resourcesPath: column.resourcesPath ?? null,
+    helpText: metadata.helpText ?? null,
+    isSortable: Boolean(column.isSortable),
+    isDefault: metadata.isDefault,
   };
-}
-
-function tableColumnResource(column, index) {
-  const metadata = FIELD_METADATA[column.key];
-
-  return {
-    type: 'table-columns',
-    id: `demo-table-column-${index}`,
-    attributes: {
-      order: null,
-      'is-visible': null,
-      'is-fixed': null,
-      'help-text': metadata.helpText ?? null,
-      'is-sortable': Boolean(column.isSortable),
-      'is-default': metadata.isDefault,
-    },
-    relationships: {
-      field: { data: { type: 'fields', id: `demo-field-${index}` } },
-      'tooltip-for': { data: null },
-      'icon-for': { data: null },
-    },
-  };
-}
-
-export function demoTableColumnsPayload() {
-  return {
-    data: COLUMNS.map(tableColumnResource),
-    included: COLUMNS.map(fieldResource),
-  };
-}
+});

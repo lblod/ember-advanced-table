@@ -31,16 +31,14 @@
     />
   </div>
   <div class="au-u-margin-top">
-    <h2 class="au-u-h2 au-u-margin-bottom">Table with columns from resources</h2>
+    <h2 class="au-u-h2 au-u-margin-bottom">Table with configurable columns</h2>
     <p class="au-u-margin-bottom">The two tables above get their columns from a
-      hardcoded array. Here the columns come from the
-      <code>field</code>
-      and
-      <code>table-column</code>
-      resources the addon ships models for, so the configuration modal below
+      hardcoded array. Here the columns come from a static field list, loaded
+      through
+      <code>StaticFieldService</code>, so the configuration modal below
       decides which columns are shown, in which order, and which one is fixed.
-      The dummy app has no backend, so both the resources and their saves are
-      mocked in memory.</p>
+      No backend is involved: the configuration is saved to the browser's
+      <code>localStorage</code>.</p>
     <div
       class="au-u-flex au-u-flex--center au-u-flex--vertical-center au-u-margin-bottom"
     >

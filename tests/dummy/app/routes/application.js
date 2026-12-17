@@ -2,13 +2,14 @@ import Route from '@ember/routing/route';
 
 import { service } from '@ember/service';
 
-import { DEMO_FIELD_CONTEXT } from 'dummy/utils/demo-fields';
+import { DEMO_FIELD_CONTEXT, STATIC_FIELDS } from 'dummy/utils/demo-fields';
 
 export default class ApplicationRoute extends Route {
-  @service('field') fieldService;
+  @service('static-field') fieldService;
   @service('column-configuration') columnConfigurationService;
 
   async beforeModel() {
+    this.fieldService.staticFields = STATIC_FIELDS;
     await this.fieldService.loadFields(DEMO_FIELD_CONTEXT);
   }
 

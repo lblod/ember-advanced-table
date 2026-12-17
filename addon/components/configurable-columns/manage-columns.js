@@ -15,7 +15,6 @@ export default class ConfigurableColumnsManageColumns extends Component {
   // Internal component: invoked through the class so it stays unresolvable by name.
   HelpTooltip = HelpTooltipComponent;
 
-  @service('field') fieldService;
   @service('column-configuration') columnConfigurationService;
 
   get canEditFixedColumn() {
@@ -25,9 +24,7 @@ export default class ConfigurableColumnsManageColumns extends Component {
   @cached
   get fields() {
     return new Map(
-      this.fieldService
-        .availableFieldsFor(this.args.context)
-        .map((field) => [field.key, field]),
+      this.columnConfigurationService.fields.map((field) => [field.key, field]),
     );
   }
 

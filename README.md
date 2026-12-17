@@ -32,8 +32,7 @@ The addon ships its own styles in `vendor.css`, so no extra import is needed. It
 | `ember-source`                     | v5.12 or above     |
 | `ember-data`                       | v4.12 or above     |
 | `@appuniversum/ember-appuniversum` | v3.18 or v4.6      |
-| `ember-concurrency`                | v3.1 or v4         |
-| `ember-drag-sort`                  | v5                 |
+| `ember-concurrency`                | v5                 |
 
 All of these are peer dependencies: the host app installs them.
 
@@ -156,7 +155,68 @@ get columns() {
 
 `AuModalContainer` and `AuToasterContainer` come from Appuniversum; the modal needs the first to render and the second to report save failures.
 
+`isColumnModalOpen` and `closeColumnModal` live on your own controller or component:
+
+```js
+import Component from "@glimmer/component";
+
+import { tracked } from "@glimmer/tracking";
+import { action } from "@ember/object";
+
+export default class MyComponent extends Component {
+  @tracked isColumnModalOpen = false;
+
+  @action
+  closeColumnModal() {
+    this.isColumnModalOpen = false;
+  }
+}
+```
+
+Open it with a button in your template:
+
+```hbs
+<AuButton
+  @skin="link"
+  @icon="gear"
+  {{on "click" (fn (mut this.isColumnModalOpen) true)}}
+>Kolommen aanpassen</AuButton>
+```
+
 Saving writes the changed `table-column` records only. Resetting to the defaults clears `order`, `isVisible` and `isFixed` on every record so the backend defaults take over again.
+
+### Static configuration (no backend)
+
+The addon ships a `static-field` service for exactly this: subclass it and provide a plain array of fields, shaped like what the default implementation produces.
+
+> **Note:** unlike `field`, which persists through the backend `table-column` resources, `static-field` saves the user's column configuration to `localStorage`. See below for what that means.
+
+```js
+// app/services/field.js
+import StaticFieldService from "@lblod/ember-advanced-table/services/static-field";
+
+export default class OrgaanTableFieldService extends StaticFieldService {
+  static CONTEXT = FIELD_CONTEXT;
+
+  staticFields = [
+    {
+      key: "title",
+      context: FIELD_CONTEXT,
+      label: "Titel",
+      category: "Algemeen",
+      order: 0,
+      isDefault: true,
+      isSortable: true,
+      isFixed: true,
+    },
+    // ...
+  ];
+}
+```
+
+`column-configuration`'s `saveConfiguration()` still expects each field's `tableColumn` to expose `save()`, `hasDirtyAttributes` and `resetToDefaults()`, and the default `FieldService#toField` exposes `order`/`isVisible`/`isFixed` as getters that read live off `tableColumn` — not as plain values — so reloading reflects whatever was last saved. `StaticFieldService#loadFields` already builds that same shape over `LocalStorageTableColumn` via the internal `toStaticField` helper, so you don't have to write it (and its getters) yourself.
+
+It reads and writes one `localStorage` entry per `context`, keyed by field `key`. Because the addon has no notion of accounts, this is scoped to the browser, not the logged-in user: everyone who logs in on that browser shares the same saved layout for a context. If different accounts sharing a browser need their own layout, persist through the backend `table-column` resources instead.
 
 ## Components
 
